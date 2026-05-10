@@ -1,0 +1,56 @@
+    <form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- date -->
+        <div class="column">
+          <app-inidatefield formControlName="date"></app-inidatefield>
+        </div>
+        <div class="column">
+          <!-- Project select field -->
+          <app-iniselectfield
+            [options]="projectOptions"
+            formControlName="project"
+            label="Projekt"
+          ></app-iniselectfield>
+        </div>
+      </div>
+      <!-- Task input -->
+      <div class="row column">
+        <mat-form-field>
+          <mat-label id="tätigkeit">Tätigkeit</mat-label>
+          <input aria-labelledby="tätigkeit" matInput placeholder="Tätigkeit" formControlName="task"/>
+        </mat-form-field>
+      </div>
+      <!-- timepicker -->
+
+      <div class="row">
+        <div class="column">
+          <mat-label>gearbeitete Stunden: {{ addressForm.value.hours }}</mat-label>
+          <mat-slider
+            class="timepicker"
+            max="10"
+            min="0.5"
+            step="0.5"
+            discrete
+            showTickMarks
+          >
+            <input aria-label="gearbeitete Stunden" matSliderThumb formControlName="hours" />
+          </mat-slider>
+        </div>
+      </div>
+      <!-- worked with multiple select -->
+      <!-- todo custom component with clear all -->
+      <div class="row column">
+          <app-iniselectfield [options]="userOptions" formControlName="worked_on" [multiple]="true" label="gearbeitet mit: "></app-iniselectfield>
+      </div>
+      <!-- todo end -->
+      <mat-card-actions>
+        @if (task?.newCreated === false) {
+        <button mat-raised-button color="primary" type="submit" [disabled]="!addressForm.valid">Erstellen</button>
+      } @else {
+        <button mat-raised-button color="primary" type="submit" [disabled]="!addressForm.valid">Aktualisieren</button>
+        <button mat-raised-button color="warn" type="button" (click)="deleteTask()">
+          Löschen
+        </button>
+      }
+      </mat-card-actions>
+    </form>

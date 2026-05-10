@@ -1,0 +1,44 @@
+<div class="grid-container">
+    <h1 class="mat-h1">Projekte ◝(ᵔᵕᵔ)◜</h1>
+    <div class="grid-item">
+      @defer () {
+        <div style="margin: 15px 0px 5px 0px">
+          <mat-expansion-panel
+          >
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+              </mat-panel-title>
+              <mat-panel-description>
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            @defer () {
+            <app-create-project [users]="users" (projectSubmitted)="onProjectSubmitted($event)"></app-create-project>
+            
+            }
+        </mat-expansion-panel>
+        </div>
+      @for (project of projects ; track project.id; let e = $even)  {
+        <div style="margin: 15px 0px 5px 0px">
+          <mat-expansion-panel
+            [class.even]="e"
+          >
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                {{ project?.name }}
+              </mat-panel-title>
+              <mat-panel-description>
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            @defer () {
+            <app-edit-project [project]="project" [users] = "users"></app-edit-project>
+
+            }
+        </mat-expansion-panel>
+      </div>
+      }
+      }@loading() 
+      {
+      }
+      
+  </div>
+  

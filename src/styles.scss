@@ -1,0 +1,69 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+
+
+$primary-palette: (
+    50: #003060,
+    100: #003060,
+    200: #003060,
+    300: #003060,
+    400: #003060,
+    500: #003060,
+    600: #003060,
+    700: #003060,
+    800: #003060,
+    900: #003060,
+ // ... continues to 900
+ contrast: (
+   50: rgba(black, 0.87),
+   100: rgba(black, 0.87),
+   200: rgba(black, 0.87),
+   300: white,
+   // ... continues to 900
+ )
+);
+$accent-palette: (
+    50: #fa0c0a,
+    100: #fa0c0a,
+    200: #fa0c0a,
+    300: #fa0c0a,
+    400: #fa0c0a,
+    500: #fa0c0a,
+    600: #fa0c0a,
+    700: #fa0c0a,
+    800: #fa0c0a,
+    900: #fa0c0a,
+
+ // ... continues to 900
+ contrast: (
+   50: rgba(black, 0.87),
+   100: rgba(black, 0.87),
+   200: rgba(black, 0.87),
+   300: white,
+   // ... continues to 900
+ )
+);
+$my-primary: mat.define-palette($primary-palette);
+$my-accent: mat.define-palette($accent-palette);
+
+$my-theme: mat.define-light-theme((
+ color: (
+   primary: $my-primary,
+   accent: $my-accent,
+
+ ),
+ typography: mat.define-typography-config(),
+ density: 0,
+));
+
+@include mat.all-component-themes($my-theme);
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* Verwenden Sie die primäre Farbe aus dem Material Design Theme */
+
+.mat-mdc-card-actions button {
+  margin: 0 8px 0 0;
+}

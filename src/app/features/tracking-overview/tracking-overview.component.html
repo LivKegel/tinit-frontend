@@ -1,0 +1,52 @@
+<div class="grid-container">
+  <h1 class="mat-h1">Zeiten Tracken ¯\_(ツ)_/¯</h1>
+  <div class="grid-item">
+    @defer () {
+      <div style="margin: 15px 0px 5px 0px">
+        <mat-expansion-panel
+        [expanded]="step === -1" (opened)="setStep(-1)"
+        >
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+            </mat-panel-title>
+            <mat-panel-description>
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          @defer () {
+            <app-create-task [task]="emptyTask" [users]=users [projects]=projects (taskSubmitted)="onTaskSubmitted($event)" (taskRemoved)="onTaskRemoved($event)"></app-create-task>
+          }@loading(minimum 500ms) {
+            <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+          }
+      </mat-expansion-panel>
+      </div>
+    @for (task of tasks ; track task.id; let e = $even)  {
+      <div style="margin: 15px 0px 5px 0px">
+        <mat-expansion-panel
+          [class.new-task]="task?.newCreated === true"
+          [class.even]="e"
+          [expanded]="step === task.id" (opened)="setStep(task.id)"
+        >
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <span>{{ task?.project_text }}</span>
+            </mat-panel-title>
+            <mat-panel-description>
+              <span class="hours-title">{{ task?.hours }}h</span>
+              <span>{{ task?.task }}</span>
+
+
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          @defer () {
+        <app-create-task [task]=task [users]=users [projects]=projects (taskSubmitted)="onTaskSubmitted($event)" (taskRemoved)="onTaskRemoved($event)"></app-create-task>
+          }
+      </mat-expansion-panel>
+    </div>
+    }
+    }@loading( minimum 150ms) 
+    {
+      <!-- <img src="assets/schnecke.png" alt="empty" class="rotate responsive-image" /> -->
+      <!-- <mat-progress-bar mode="indeterminate"></mat-progress-bar> -->
+    }
+    
+</div>

@@ -1,0 +1,37 @@
+<form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+  <div class="row">
+    <div class="column">
+      <mat-form-field>
+        <mat-label>Unternehmen:</mat-label>
+        <input matInput placeholder="Tätigkeit" formControlName="company"/>
+      </mat-form-field>
+    </div>
+    <div class="column">
+      <mat-form-field>
+        <mat-label>Projekt-Name:</mat-label>
+        <input matInput placeholder="Tätigkeit" formControlName="name"/>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row column">
+    <mat-form-field>
+      <mat-label>Projekt-Beschtreibung:</mat-label>
+      <input matInput placeholder="Tätigkeit" formControlName="description"/>
+    </mat-form-field>
+  </div>
+  <div class="row column">
+    <mat-form-field>
+      <mat-label>Stunden:</mat-label>
+      <input matInput placeholder="Tätigkeit" formControlName="project_hours"/>
+    </mat-form-field>
+  </div>
+  <div class="row column">
+      <app-iniselectfield [options]="userOptions" formControlName="worked_on" [multiple]="true" label="Arbeitet an Projekt:"></app-iniselectfield>
+  </div>
+  <!-- todo end -->
+  <mat-card-actions>
+  <button mat-raised-button color="primary" type="submit" [disabled]="!projectForm.valid">Erstellen</button>
+
+  </mat-card-actions>
+</form>

@@ -1,0 +1,77 @@
+.grid-container {
+  margin: 20px;
+}
+
+.dashboard-card {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  overflow: inherit;
+}
+
+.more-button {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+}
+
+.dashboard-card-content {
+  text-align: center;
+}
+.test{
+  height: auto;
+}
+.grid-list{
+  height: 100%;
+}
+.even{
+  background-color: #e0e0e0;
+}
+
+.new-task {
+  background: #c8f4c8;
+  background-color: rgb(174 203 239 / 70%);
+}
+
+
+.mat-expansion-panel:has(form.ng-submitted) {
+  background-color: rgb(177 237 182 / 67%); /* Ändern Sie dies in die gewünschte Farbe */
+}
+.mat-expansion-panel:has(form.ng-dirty) {
+  background-color: #e4ed9596 !important; /* Ändern Sie dies in die gewünschte Farbe */
+}
+.mat-expansion-panel-header-description{
+  span{
+  margin: 0px 8px 0px 0px;
+  }
+  .hours-title{
+    font-size: medium;
+    font-weight: 900;
+    margin-right: 25px;
+
+  }
+}
+
+
+
+
+.rotate {
+  animation: rotation 5s infinite linear;
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.responsive-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  height: auto;
+  width: auto;
+}
